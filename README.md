@@ -18,12 +18,19 @@ AI Resume Analyzer is a web-based project that helps users upload resumes, analy
 - Express.js
 - MongoDB
 
-## Project Structure
-AI-Resume-Analyzer/
-├── frontend
-├── backend
-├── .gitignore
-└── README.md
+## Project Screenshots
+
+### 1. Get Started Page
+![Get Started Page](screenshots/screenshot1.png)
+
+### 2. Upload Page
+![Upload Page](screenshots/screenshot2.png)
+
+### 3. Review Page
+![Review Page](screenshots/screenshot3.png)
+
+### 4. Resume Report Page
+![Resume Report Page](screenshots/screenshot4.png)
 
 ## Author
 Sarankarthick
