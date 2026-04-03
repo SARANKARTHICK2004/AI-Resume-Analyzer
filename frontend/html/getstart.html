@@ -1,0 +1,543 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Resume Analyzer</title>
+    <link rel="stylesheet" href="../css/getstart.css">
+    <script src="https://unpkg.com/@lottiefiles/lottie-player@latest/dist/lottie-player.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+<!-- Auth AI Loader (Overlay) -->
+<div id="authLoader" class="auth-loader" aria-hidden="true">
+  <div class="auth-loader-card" role="status" aria-live="polite">
+    <div class="ai-mark">
+      <div class="doc">
+        <div class="doc-lines">
+          <span></span><span></span><span></span>
+        </div>
+        <div class="scan"></div>
+      </div>
+      <div class="ring" aria-hidden="true"></div>
+    </div>
+    <div class="auth-loader-title" id="authLoaderTitle">Working…</div>
+    <div class="auth-loader-sub" id="authLoaderSub">
+      Securing your session <span class="dots" aria-hidden="true"></span>
+    </div>
+  </div>
+</div>
+
+<nav class="navbar" id="navbar">
+  <div class="nav-left">
+  <div class="brand-icon-box">
+    <svg fill="#FFFFFF" viewBox="0 0 32 32" xmlns="http://www.w3.org/2000/svg" transform="rotate(0)">
+      <g id="SVGRepo_bgCarrier" stroke-width="0"/>
+      <g id="SVGRepo_tracerCarrier" stroke-linecap="round" stroke-linejoin="round"/>
+      <g id="SVGRepo_iconCarrier">
+      <path d="M 13 4 C 11.089844 4 9.542969 5.386719 9.15625 7.1875 C 6.824219 7.605469 5 9.550781 5 12 C 5 12.246094 5.027344 12.464844 5.0625 12.6875 C 4.417969 13.636719 4 14.753906 4 16 C 4 17.796875 4.894531 19.308594 6.15625 20.40625 C 6.066406 20.761719 6 21.117188 6 21.5 C 6 23.972656 8.027344 26 10.5 26 C 10.527344 26 10.539063 26 10.5625 26 C 11.144531 27.128906 12.152344 28 13.5 28 C 14.476563 28 15.363281 27.589844 16 26.9375 C 16.636719 27.589844 17.523438 28 18.5 28 C 19.847656 28 20.855469 27.128906 21.4375 26 C 21.460938 26 21.472656 26 21.5 26 C 23.847656 26 25.773438 24.171875 25.96875 21.875 L 26 21.875 C 26 21.8125 25.972656 21.75 25.96875 21.6875 C 25.972656 21.625 26 21.5625 26 21.5 C 26 21.128906 25.867188 20.8125 25.78125 20.46875 C 27.078125 19.367188 28 17.828125 28 16 C 28 14.753906 27.582031 13.636719 26.9375 12.6875 C 26.972656 12.464844 27 12.246094 27 12 C 27 9.550781 25.175781 7.605469 22.84375 7.1875 C 22.457031 5.386719 20.910156 4 19 4 C 17.800781 4 16.734375 4.558594 16 5.40625 C 15.265625 4.558594 14.199219 4 13 4 Z M 13 6 C 14.117188 6 15 6.882813 15 8 L 15 10 C 15 11.667969 13.667969 13 12 13 L 12 15 C 13.132813 15 14.160156 14.609375 15 13.96875 L 15 24.5 C 15 25.339844 14.339844 26 13.5 26 C 12.753906 26 12.15625 25.484375 12.03125 24.78125 L 11.84375 23.8125 L 10.875 23.96875 C 10.699219 23.996094 10.589844 24 10.5 24 C 9.109375 24 8 22.890625 8 21.5 C 8 21.191406 8.050781 20.902344 8.15625 20.625 C 8.164063 20.601563 8.179688 20.585938 8.1875 20.5625 C 8.496094 19.792969 9.167969 19.230469 10 19.0625 L 9.59375 17.09375 C 8.550781 17.304688 7.644531 17.859375 7 18.65625 C 6.371094 17.953125 6 17.023438 6 16 C 6 15.0625 6.320313 14.226563 6.875 13.53125 L 7.1875 13.15625 L 7.09375 12.65625 C 7.039063 12.421875 7 12.214844 7 12 C 7 10.332031 8.332031 9 10 9 L 11 9 L 11 8 C 11 6.882813 11.882813 6 13 6 Z M 19 6 C 20.117188 6 21 6.882813 21 8 L 21 9 L 22 9 C 23.667969 9 25 10.332031 25 12 C 25 12.214844 24.960938 12.421875 24.90625 12.65625 L 24.8125 13.15625 L 25.125 13.53125 C 25.679688 14.226563 26 15.0625 26 16 C 26 17.199219 25.488281 18.269531 24.65625 19 C 23.972656 18.394531 23.101563 18 22.125 18 C 21.179688 18 20.328125 18.335938 19.65625 18.90625 L 20.9375 20.4375 C 21.261719 20.164063 21.660156 20 22.125 20 C 23.089844 20 23.859375 20.722656 23.96875 21.65625 C 23.886719 22.972656 22.835938 24 21.5 24 C 21.410156 24 21.300781 23.996094 21.125 23.96875 L 20.15625 23.8125 L 19.96875 24.78125 C 19.84375 25.484375 19.246094 26 18.5 26 C 17.660156 26 17 25.339844 17 24.5 L 17 13.96875 C 17.839844 14.609375 18.867188 15 20 15 L 20 13 C 18.332031 13 17 11.667969 17 10 L 17 8 C 17 6.882813 17.882813 6 19 6 Z"/>
+      </g>
+    </svg>
+  </div>
+  <span class="brand-text">ResumeAI</span>
+  </div>
+  <div class="nav-right">
+  <div class="pro-pill">
+  <div class="pro-circle">
+    <svg width="800px" height="800px" viewBox="0 0 128 128" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" aria-hidden="true" role="img" class="iconify iconify--noto" preserveAspectRatio="xMidYMid meet">
+      <path d="M121.59 60.83l-13.93-4.49c-8.91-2.94-14.13-10.15-16.58-19.21L84.95 7.27c-.16-.59-.55-1.38-1.75-1.38c-1.01 0-1.59.79-1.75 1.38l-6.13 29.87c-2.46 9.06-7.67 16.27-16.58 19.21l-13.93 4.49c-1.97.64-2 3.42-.04 4.09l14.03 4.83c8.88 2.95 14.06 10.15 16.52 19.17l6.14 29.53c.16.59.49 1.65 1.75 1.65c1.33 0 1.59-1.06 1.75-1.65l6.14-29.53c2.46-9.03 7.64-16.23 16.52-19.17l14.03-4.83c1.94-.68 1.91-3.46-.06-4.1z" fill="#ffffff">
+      </path>
+      <path d="M122.91 62.08c-.22-.55-.65-1.03-1.32-1.25l-13.93-4.49c-8.91-2.94-14.13-10.15-16.58-19.21L84.95 7.27c-.09-.34-.41-.96-.78-1.14l1.98 29.97c1.47 13.68 2.73 20.12 13.65 22c9.38 1.62 20.23 3.48 23.11 3.98z" fill="#ffffff">
+      </path>
+      <path d="M122.94 63.64l-24.16 5.54c-8.51 2.16-13.2 7.09-13.2 19.99l-2.37 30.94c.81-.08 1.47-.52 1.75-1.65l6.14-29.53c2.46-9.03 7.64-16.23 16.52-19.17l14.03-4.83c.66-.24 1.08-.73 1.29-1.29z" fill="#ffffff">
+      </path>
+      <g>
+      <path d="M41.81 86.81c-8.33-2.75-9.09-5.85-10.49-11.08l-3.49-12.24c-.21-.79-2.27-.79-2.49 0L22.97 74.8c-1.41 5.21-4.41 9.35-9.53 11.04l-8.16 3.54c-1.13.37-1.15 1.97-.02 2.35l8.22 2.91c5.1 1.69 8.08 5.83 9.5 11.02l2.37 10.82c.22.79 2.27.79 2.48 0l2.78-10.77c1.41-5.22 3.57-9.37 10.5-11.07l7.72-2.91c1.13-.39 1.12-1.99-.02-2.36l-7-2.56z" fill="#ffffff">
+      </path>
+      <path d="M28.49 75.55c.85 7.86 1.28 10.04 7.65 11.67l13.27 2.59c-.14-.19-.34-.35-.61-.43l-7-2.57c-7.31-2.5-9.33-5.68-10.7-12.04c-1.37-6.36-2.83-10.51-2.83-10.51c-.51-1.37-1.24-1.3-1.24-1.3l1.46 12.59z" fill="#ffffff">
+      </path>
+      <path d="M28.73 102.99c0-7.41 4.05-11.08 10.49-11.08l10.02-.41s-.58.77-1.59 1.01l-6.54 2.13c-5.55 2.23-8.08 3.35-9.8 10.94c0 0-2.22 8.83-2.64 9.76c-.58 1.3-1.27 1.57-1.27 1.57l1.33-13.92z" fill="#ffffff">
+      </path>
+      </g>
+      <path d="M59.74 28.14c.56-.19.54-.99-.03-1.15l-7.72-2.08a4.77 4.77 0 0 1-3.34-3.3L45.61 9.06c-.15-.61-1.02-.61-1.17.01l-2.86 12.5a4.734 4.734 0 0 1-3.4 3.37l-7.67 1.99c-.57.15-.61.95-.05 1.15l8.09 2.8c1.45.5 2.57 1.68 3.01 3.15l2.89 11.59c.15.6 1.01.61 1.16 0l2.99-11.63a4.773 4.773 0 0 1 3.04-3.13l8.1-2.72z" fill="#ffffff" stroke="#ffffff" stroke-miterlimit="10">
+      </path>
+    </svg>
+  </div>
+  <span class="pro-text">Unlock AI PRO</span>
+  </div>
+
+    <button class="sign-btn">Sign in</button>
+  </div>
+</nav>
+
+<section class="hero">
+  <div class="hero-left">
+    <h1>
+      Analyze Your Resume <br>
+      with <span class="highlight">Smart-AI</span> <br>
+      <span class="highlight">Recommendations</span>
+    </h1>
+    <p>AI reviews your resume and provides smart suggestions to help you get noticed by recruiters.</p>
+    <button class="start-btn">Get Started</button>
+  </div>
+  <div class="hero-right">
+    <lottie-player
+      src="../assets/lottie/ats_2.json"
+      background="transparent"
+      speed="1"
+      loop
+      autoplay
+      aria-hidden="true"
+      class="hero-lottie">
+    </lottie-player>
+  </div>
+</section>
+
+<section class="ai-split">
+  <h2 class="split-title reveal">
+    How Our <span>AI Engine</span> Works
+  </h2>
+  <div class="split-left">
+    <!-- STEP 1 -->
+    <div class="step">
+      <div class="step-icon upload">
+        <svg viewBox="0 0 24 24" class="upload-svg" xmlns="http://www.w3.org/2000/svg">
+         <path d="M12 15V4" />
+         <path d="M8 8l4-4 4 4" />
+         <path d="M4 14 v4 a3 3 0 0 0 3 3 h10 a3 3 0 0 0 3-3 v-4" />
+        </svg>
+      </div>
+      <div>
+        <span class="step-num">01</span>
+        <h3>Resume Upload</h3>
+        <p>Upload Resume.AI reads structure and content.</p>
+      </div>
+    </div>
+    <!-- STEP 2 -->
+    <div class="step">
+      <div class="step-icon scanning"> 
+          <svg  class="scanning-svg" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"
+          fill="none"
+          stroke="#000000"
+          stroke-width="2"
+          stroke-linecap="round"
+          stroke-linejoin="round">
+          <path d="M3 7V5a2 2 0 012-2h2" />
+          <path d="M17 3h2a2 2 0 012 2v2" />
+          <path d="M21 17v2a2 2 0 01-2 2h-2" />
+          <path d="M7 21H5a2 2 0 01-2-2v-2" />
+          <line class="scan-line" x1="7" y1="12" x2="17" y2="12" />
+          </svg>
+      </div>
+      <div>
+        <span class="step-num">02</span>
+        <h3>ATS Intelligence Scan</h3>
+        <p>AI simulates real ATS screening logic.</p>
+      </div>
+    </div>
+    <!-- STEP 3 -->
+    <div class="step">
+      <div class="step-icon improve">
+        <svg viewBox="0 0 24 24" class="bars-svg" xmlns="http://www.w3.org/2000/svg" >
+          <rect x="4" y="12" width="3" height="8" rx="1" class="bar bar1"/>
+          <rect x="10" y="9" width="3" height="11" rx="1" class="bar bar2"/>
+          <rect x="16" y="6" width="3" height="14" rx="1" class="bar bar3"/>
+        </svg>
+      </div>
+      <div>
+        <span class="step-num">03</span>
+        <h3>Smart Optimization</h3>
+        <p>Get smart fixes to improve ATS score and impact.</p>
+      </div>
+    </div>
+  </div>
+  <div class="split-right reveal">
+    <lottie-player
+      src="../assets/lottie/resume.json"
+      background="transparent"
+      speed="1"
+      loop
+      autoplay>
+    </lottie-player>
+  </div>
+</section>
+
+<section class="ai-features-box">
+  <h2 class="split-title reveal">
+    What Our <span>AI Analyzes</span>
+  </h2>
+  <p class="features-sub reveal delay-1">
+    Your resume is scanned through real ATS and recruiter logic.
+  </p>
+  <div class="features-box-grid">
+    <!-- BOX 1 -->
+    <div class="feature-box reveal delay-2">
+      <div class="box-icon scanner">
+        <svg viewBox="0 0 24 24">
+          <rect x="4" y="4" width="16" height="16" rx="2"/>
+          <path d="M8 12h8"/>
+        </svg>
+      </div>
+      <h3>ATS Compatibility</h3>
+      <p>Simulates how applicant tracking systems read your resume.</p>
+    </div>
+    <!-- BOX 2 -->
+    <div class="feature-box reveal delay-3">
+      <div class="box-icon keyword">
+        <svg viewBox="0 0 24 24">
+          <circle cx="10" cy="10" r="6"/>
+          <path d="M14 14l6 6"/>
+        </svg>
+      </div>
+      <h3>Keyword Matching</h3>
+      <p>Find missing skills and keywords recruiters are searching for.</p>
+    </div>
+    <!-- BOX 3 -->
+    <div class="feature-box reveal delay-4">
+      <div class="box-icon format">
+        <svg viewBox="0 0 24 24">
+          <rect x="6" y="4" width="12" height="16" rx="2"/>
+          <path d="M9 8h6M9 12h6M9 16h6"/>
+        </svg>
+      </div>
+      <h3>Formatting Check</h3>
+      <p>Ensures clean layout, spacing, and recruiter-friendly structure.</p>
+    </div>
+  </div>
+</section>
+
+<section class="ai-lab">
+  <h2 class="lab-title reveal">
+    Inside Our <span>AI Hiring Lab</span>
+  </h2>
+  <p class="lab-sub reveal delay-1">
+    A behind-the-scenes look at how our AI evaluates resumes with real hiring logic.
+  </p>
+  <div class="lab-grid reveal delay-2">
+    <div class="lab-item">
+      <span class="lab-index">01</span>
+      <h3>ATS Simulation Engine</h3>
+      <p>
+        Replicates how modern ATS systems read, parse, and rank resumes during screening.
+      </p>
+    </div>
+    <div class="lab-item">
+      <span class="lab-index">02</span>
+      <h3>Role Intelligence Layer</h3>
+      <p>
+        Adapts analysis based on your job role, experience level, and industry standards.
+      </p>
+    </div>
+    <div class="lab-item">
+      <span class="lab-index">03</span>
+      <h3>Recruiter Signal Detection</h3>
+      <p>
+        Evaluates clarity, impact, action verbs, and measurable outcomes recruiters look for.
+      </p>
+    </div>
+    <div class="lab-item">
+      <span class="lab-index">04</span>
+      <h3>Privacy-First Processing</h3>
+      <p>
+        Resumes are analyzed securely and never stored, reused, or shared.
+      </p>
+    </div>
+  </div>
+</section>
+
+<section class="resume-compare">
+  <h2 class="compare-title reveal">
+    See the <span>AI Difference</span>
+  </h2>
+  <p class="compare-sub reveal delay-1">
+    Compare how your resume looks before and after AI optimization.
+  </p>
+  <div class="compare-grid">
+    <!-- BEFORE -->
+    <div class="resume-card before reveal delay-2">
+      <span class="ai-badge before">Before AI</span>
+      <ul>
+         <li class="item bad">
+         <img src="../assets/Images/icons8-wrong.svg" alt="wrong">
+         Low ATS score
+         </li>
+         <li class="item bad">
+         <img src="../assets/Images/icons8-wrong.svg" alt="wrong">
+         Missing keywords
+         </li>
+         <li class="item bad">
+         <img src="../assets/Images/icons8-wrong.svg" alt="wrong">
+         Weak bullet points
+         </li>
+         <li class="item bad">
+         <img src="../assets/Images/icons8-wrong.svg" alt="wrong">
+         Poor formatting
+         </li>
+      </ul>
+    </div>
+    <!-- AI ENGINE -->
+    <div class="ai-engine reveal delay-3">
+      <div class="ai-ring"></div>
+      <span>AI ENGINE</span>
+    </div>
+    <!-- AFTER -->
+    <div class="resume-card after reveal delay-4">
+      <span class="ai-badge after">After AI</span>
+      <ul>
+         <li class="item good">
+         <img src="../assets/Images/icons8-tick.svg" alt="tick">
+         ATS-optimized structure
+         </li>
+         <li class="item good">
+         <img src="../assets/Images/icons8-tick.svg" alt="tick">
+         Keyword-rich content
+         </li>
+         <li class="item good">
+         <img src="../assets/Images/icons8-tick.svg" alt="tick">
+         Impact-driven bullets
+         </li>
+         <li class="item good">
+         <img src="../assets/Images/icons8-tick.svg" alt="tick">
+         Recruiter-ready layout
+         </li>
+      </ul>
+    </div>
+  </div>
+  <button class="compare-btn reveal delay-5">
+    Analyze My Resume
+  </button>
+</section>
+
+<footer class="site-footer">
+  <div class="footer-grid">
+    <div class="footer-brand">
+      <h3>AI Resume Analyzer</h3>
+      <p>
+        Smart AI-powered resume analysis built to improve ATS
+        compatibility and recruiter visibility.
+      </p>
+      <div class="footer-social">
+        <a href="#" aria-label="GitHub" class="social-icon">
+          <img src="../assets/Images/github2.svg" alt="GitHub">
+          <span class="tooltip">GitHub</span>
+        </a>
+        <a href="#" class="social-icon linkedin" aria-label="LinkedIn">
+          <svg class="linkedin-icon-01"
+            viewBox="0 0 32 32"
+            xmlns="http://www.w3.org/2000/svg">
+            <rect x="0" y="0" width="32" height="32" rx="18" class="li-bg"/>
+            <path class="li-in" d="M12.6186 9.69215C12.6186 10.6267 11.8085 11.3843 10.8093 11.3843C9.81004 11.3843 9 10.6267 9 9.69215C9 8.7576 9.81004 8 10.8093 8C11.8085 8 12.6186 8.7576 12.6186 9.69215Z"/>
+            <path class="li-in" d="M9.24742 12.6281H12.3402V22H9.24742V12.6281Z"/>
+            <path class="li-in" d="M17.3196 12.6281H14.2268V22H17.3196C17.3196 22 17.3196 19.0496 17.3196 17.2049C17.3196 16.0976 17.6977 14.9855 19.2062 14.9855C20.911 14.9855 20.9008 16.4345 20.8928 17.5571C20.8824 19.0244 20.9072 20.5219 20.9072 22H24V17.0537C23.9738 13.8954 23.1508 12.4401 20.4433 12.4401C18.8354 12.4401 17.8387 13.1701 17.3196 13.8305V12.6281Z"/>
+          </svg>
+          <span class="tooltip">LinkedIn</span>
+        </a>
+      </div>
+    </div>
+    <!-- PRODUCT -->
+    <div class="footer-col">
+      <h4>Product</h4>
+      <ul>
+        <li><span>Analyzer</span></li>
+        <li><span>Optimization</span></li>
+        <li><span>Matching</span></li>
+        <li><span>Resume Score</span></li>
+      </ul>
+    </div>
+    <!-- COMPANY -->
+    <div class="footer-col">
+      <h4>Company</h4>
+      <ul>
+        <li onclick="openAbout()"><span>About</span></li>
+        <li onclick="openPricing()"><span>Pricing</span></li>
+        <li onclick="openLegal('Privacy Policy')"><span>Privacy Policy</span></li>
+        <li onclick="openLegal('Terms of Service')"><span>Terms of Service</span></li>
+        </ul>
+    </div>
+    <!-- TRUST -->
+    <div class="footer-col">
+      <h4>Trust</h4>
+      <ul>
+        <li><span>Secure Processing</span></li>
+        <li><span>No Resume Storage</span></li>
+        <li><span>Logic</span></li>
+        <li class="email"><span>support@airesume.ai</span></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    © 2026 AI Resume Analyzer. All rights reserved.
+  </div>
+  <!-- LEGAL / ABOUT MODAL -->
+ <div class="legal-modal" id="legalModal">
+   <div class="legal-card">
+    <button class="legal-close" id="legalClose">×</button>
+   <div class="legal-header">
+    <!-- ABOUT -->
+   <div class="legal-content">
+    <div class="legal-section" id="aboutSection">
+      <h2>About AI Resume Analyzer</h2>
+      <p>
+        AI Resume Analyzer helps job seekers improve resume quality
+        using real Applicant Tracking System (ATS) logic.
+      </p>
+      <p>
+        We analyze structure, keywords, formatting, and impact to
+        increase recruiter visibility.
+      </p>
+      <p>
+        Your resume is never stored or shared.
+      </p>
+    </div>
+    <!-- PRIVACY -->
+    <div class="legal-section" id="privacySection">
+      <h2>Privacy Policy</h2>
+      <p>Your resume is processed securely and never stored.</p>
+      <p>No personal data is sold, reused, or shared.</p>
+      <p>All analysis is temporary and deleted immediately.</p>
+    </div>
+    <!-- TERMS -->
+    <div class="legal-section" id="termsSection">
+      <h2>Terms of Service</h2>
+      <p>By using this service, you agree to fair usage.</p>
+      <p>Do not upload illegal or sensitive content.</p>
+      <p>We may update features to improve service quality.</p>
+    </div>
+   </div>
+   </div>
+   </div>
+  </div>
+</footer>
+
+<section class="premium">
+<div class="pricing-overlay" id="pricingOverlay">
+  <div class="pricing-modal">
+     <button class="close-btn" id="closePricing">&times;</button>
+     <h2 class="pricing-title">Choose Your Plan</h2>
+     <p class="pricing-sub">
+       Unlock powerful AI resume insights and ATS optimization
+     </p>
+  <div class="pricing-cards">
+         <!-- FREE -->
+    <div class="plan-card">
+        <span class="badge current">FREE</span>
+        <h3>Free Plan</h3>
+        <div class="price">₹0 <span>/month</span></div>
+        <ul>
+          <li class="tick">10 Resume Scans</li>
+          <li class="tick">Basic ATS Analysis</li>
+          <li class="tick">Content Suggestions</li>
+        </ul>
+        <button class="plan-btn disabled">Current Plan</button>
+    </div>
+      <!-- PRO / RECOMMENDED -->
+    <div class="plan-card">
+        <span class="badge recommended">RECOMMENDED</span>
+        <h3>Pro Plan</h3>
+        <div class="price">₹49 <span>/month</span></div>
+        <ul>
+          <li class="tick">100 Resume Scans</li>
+          <li class="tick">Advanced ATS Optimization</li>
+          <li class="tick">Job Description Matching</li>
+          <li class="tick">Priority Support</li>
+        </ul>
+        <button class="plan-btn primary" id="proPlanBtn">Unlock Pro Features</button>
+    </div>
+        <!-- STUDENT -->
+    <div class="plan-card">
+        <span class="badge popular">STUDENT</span>
+        <h3>Student Plan</h3>
+        <div class="price">₹29 <span>/month</span></div>
+        <ul>
+          <li class="tick">50 Resume Scans</li>
+          <li class="tick">ATS Optimization</li>
+          <li class="tick">Resume Feedback</li>
+        </ul>
+        <button class="plan-btn" id="studentPlanBtn">Get Student Access</button>
+    </div>
+  </div>
+  </div>
+</div>
+</section>
+
+<section class="auth-overlay" id="authOverlay">
+<div class="auth-card">
+    <button class="auth-close" id="authClose">&times;</button>
+    <h2 class="auth-title" id="authTitle">Create an account</h2>
+    <p class="auth-sub" id="authSub">Start analyzing resumes with AI</p>
+    <!-- NAME -->
+<div class="auth-input auth-name">
+  <input type="text" id="name" autocomplete="off">
+  <label>Full Name</label>
+  <small class="auth-error" id="nameError"></small>
+</div>
+<!-- EMAIL -->
+<div class="auth-input">
+  <input type="email" id="email" autocomplete="off" required>
+  <label>Email address</label>
+  <small class="auth-error" id="emailError"></small>
+</div>
+<!-- PASSWORD -->
+<div class="auth-input password-field">
+  <input type="password" id="password" autocomplete="new-password" required minlength="8">
+  <label>Password</label>
+  <small class="auth-error" id="passwordError"></small>
+  <small class="password-hint"></small>
+</div>
+    <!-- SUBMIT -->
+<button class="auth-btn" id="authSubmit">
+  <span>Create account</span>
+</button>
+<div class="auth-divider">
+  <span>or continue with</span>
+</div>
+    <!-- SOCIAL LOGIN -->
+  <div class="auth-social">
+      <button class="social-btn google">
+        <img src="../assets/Images/google1.svg" alt="Google">
+        <span class="tooltip">Google</span>
+      </button>
+      <button class="social-btn github">
+        <img src="../assets/Images/github2.svg" alt="GitHub">
+        <span class="tooltip">GitHub</span>
+      </button>
+      <button class="social-btn linkedin">
+      <svg class="linkedin-icon"
+        viewBox="0 0 32 32"
+        xmlns="http://www.w3.org/2000/svg">
+        <rect x="0" y="0" width="32" height="32" rx="18" class="li-bg"/>
+        <path class="li-in" d="M12.6186 9.69215C12.6186 10.6267 11.8085 11.3843 10.8093 11.3843C9.81004 11.3843 9 10.6267 9 9.69215C9 8.7576 9.81004 8 10.8093 8C11.8085 8 12.6186 8.7576 12.6186 9.69215Z"/>
+        <path class="li-in" d="M9.24742 12.6281H12.3402V22H9.24742V12.6281Z"/>
+        <path class="li-in" d="M17.3196 12.6281H14.2268V22H17.3196C17.3196 22 17.3196 19.0496 17.3196 17.2049C17.3196 16.0976 17.6977 14.9855 19.2062 14.9855C20.911 14.9855 20.9008 16.4345 20.8928 17.5571C20.8824 19.0244 20.9072 20.5219 20.9072 22H24V17.0537C23.9738 13.8954 23.1508 12.4401 20.4433 12.4401C18.8354 12.4401 17.8387 13.1701 17.3196 13.8305V12.6281Z"/>
+      </svg>
+      <span class="tooltip">LinkedIn</span>
+      </button>
+  </div>
+    <p class="auth-switch">
+      <span id="authText">Already have an account?</span>
+      <span class="auth-link" id="authSwitch">Login</span>
+    </p>
+</div>
+</section>
+
+<button id="scrollBtn" class="scroll-btn" type="button">
+  <svg id="scrollIcon" viewBox="0 0 330 330" xmlns="http://www.w3.org/2000/svg" stroke="#ffffff" stroke-width="12">
+      <path d="M325.607,79.393c-5.857-5.857-15.355-5.858-21.213,0.001
+      l-139.39,139.393L25.607,79.393
+      c-5.857-5.857-15.355-5.858-21.213,0.001
+      c-5.858,5.858-5.858,15.355,0,21.213
+      l150.004,150c2.813,2.813,6.628,4.393,10.606,4.393
+      s7.794-1.581,10.606-4.394
+      l149.996-150C331.465,94.749,331.465,85.251,325.607,79.393z"
+      fill="currentColor"/>
+  </svg>
+</button>
+
+<script src="../js/getstart.js"></script>
+
+<script src="https://checkout.razorpay.com/v1/checkout.js"></script>
+<script src="../js/payment.js"></script>
+
+</body>
+</html>

@@ -1,0 +1,7 @@
+node_modules/
+.env
+backend/.env
+uploads/
+API KEY
+API KEY.txt
+client_secret*.json
