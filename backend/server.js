@@ -21,7 +21,10 @@ const authRoutes = require("./routes/authRoutes");
 // MIDDLEWARE
 // =========================
 app.use(cors({
-  origin: "http://localhost:5000",
+  origin: [
+    "http://localhost:3000", // local frontend
+    "https://your-frontend.onrender.com" // deployed frontend
+  ],
   credentials: true
 }));
 
@@ -29,12 +32,13 @@ app.use(express.json());
 app.use(express.urlencoded({ extended: true }));
 
 app.use(session({
-  secret: "secret",
+  secret: process.env.SESSION_SECRET || "secret",
   resave: false,
   saveUninitialized: false,
   cookie: {
     httpOnly: true,
-    sameSite: "lax"
+    sameSite: "lax",
+    secure: process.env.NODE_ENV === "production"
   }
 }));
 
@@ -66,7 +70,7 @@ mongoose.connect(process.env.MONGO_URI)
 passport.use(new GoogleStrategy({
   clientID: process.env.GOOGLE_CLIENT_ID,
   clientSecret: process.env.GOOGLE_CLIENT_SECRET,
-  callbackURL: "http://localhost:5000/auth/google/callback"
+  callbackURL: process.env.GOOGLE_CALLBACK_URL
 },
 async (accessToken, refreshToken, profile, done) => {
 
